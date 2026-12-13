@@ -27,6 +27,7 @@ func GetSearchReference(ctx context.Context, reference string, vrm string) (sref
 		}
 		if err != nil {
 			log.Warnln(err)
+			return sref, err
 		} else {
 
 			sref = doc.Ref.ID
