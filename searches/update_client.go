@@ -48,6 +48,7 @@ func UpdateClientOnSearch(ctx context.Context, sref string, issuer registered_is
 				break
 			} else {
 				log.Errorf("UpdateClientOnSearch iterating document. err=%v", err)
+				return err
 			}
 		} else {
 			documentID = doc.Ref.ID

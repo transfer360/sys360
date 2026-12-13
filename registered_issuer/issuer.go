@@ -47,6 +47,10 @@ func (i *Issuer) Get(ctx context.Context, issuerID string) error {
 		if errors.Is(err, iterator.Done) {
 			break
 		}
+		if err != nil {
+			log.Errorf("Issuer:Get:[%s] %v", issuerID, err)
+			return fmt.Errorf("%w with id: %s", ErrReadingFromDatabase, issuerID)
+		}
 		if doc.Exists() {
 			err = doc.DataTo(&i)
 			if err != nil {

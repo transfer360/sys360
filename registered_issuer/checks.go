@@ -28,6 +28,9 @@ func T360IdExists(ctx context.Context, t360Exists string) (idExists bool, err er
 		if errors.Is(err, iterator.Done) {
 			break
 		}
+		if err != nil {
+			return false, err
+		}
 
 		idExists = doc.Exists()
 	}
